@@ -1,0 +1,18 @@
+{
+  "name": "@openclaw/gaugid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenClaw plugin for Gaugid consent-first portable AI memory (a2p protocol)",
+  "type": "module",
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  },
+  "devDependencies": {
+    "openclaw": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

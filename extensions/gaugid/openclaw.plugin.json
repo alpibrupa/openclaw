@@ -1,0 +1,66 @@
+{
+  "id": "gaugid",
+  "name": "Gaugid Profile",
+  "description": "Consent-first portable AI memory powered by Gaugid (a2p protocol). Gives your agent access to user profiles, preferences, and memories that persist across agents and frameworks.",
+  "uiHints": {
+    "connectionToken": {
+      "label": "Gaugid Connection Token",
+      "sensitive": true,
+      "placeholder": "gaugid_conn_...",
+      "help": "Connection token from dashboard.gaugid.com (or use ${GAUGID_CONNECTION_TOKEN})"
+    },
+    "apiUrl": {
+      "label": "API URL",
+      "placeholder": "https://api.gaugid.com",
+      "advanced": true,
+      "help": "Gaugid API base URL (defaults to production)"
+    },
+    "autoRecall": {
+      "label": "Auto-Recall",
+      "help": "Automatically inject relevant profile context before each agent turn"
+    },
+    "autoCapture": {
+      "label": "Auto-Capture",
+      "help": "Automatically propose learned preferences as memories after conversations"
+    },
+    "scopes": {
+      "label": "Profile Scopes",
+      "help": "Comma-separated scopes to request (e.g. a2p:preferences,a2p:interests)",
+      "advanced": true,
+      "placeholder": "a2p:preferences,a2p:interests,a2p:professional,a2p:context.*"
+    },
+    "captureConfidence": {
+      "label": "Capture Confidence",
+      "help": "Confidence threshold for auto-captured memories (0.0-1.0)",
+      "advanced": true,
+      "placeholder": "0.7"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "connectionToken": {
+        "type": "string"
+      },
+      "apiUrl": {
+        "type": "string"
+      },
+      "autoRecall": {
+        "type": "boolean"
+      },
+      "autoCapture": {
+        "type": "boolean"
+      },
+      "scopes": {
+        "type": "string"
+      },
+      "captureConfidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": ["connectionToken"]
+  }
+}
